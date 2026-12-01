@@ -1,8 +1,8 @@
 # Tidehollow — survive the mangrove tide
 
-[![make.fun competition](https://img.shields.io/badge/make.fun-competition-blue)](https://make.fun/competitions/best-survival-game-20261130-2200)
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-green)](https://make.fun/competitions/best-survival-game-20261130-2200)
-[![make.fun entry](https://img.shields.io/badge/make.fun-entry-orange)](https://make.fun/competitions/best-survival-game-20261130-2200)
+[![make.fun](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/xfreehome/survival-game-01/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/xfreehome/survival-game-01/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
 
 A top-down 2D survival game built for the [make.fun](https://make.fun) competition **"Make the best survival game"**. You are a castaway on a mangrove tidal island. Survive **5 nights** — rescue comes at the dawn of day 6.
 

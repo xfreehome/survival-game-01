@@ -161,12 +161,19 @@ export function createWorld(random) {
       state.nightsSurvived += 1;
       state.score += SCORE.night;
       events |= EVENT_DAWN;
-      if (state.day > NIGHTS_TO_WIN) {
-        state.won = true;
-        return events | EVENT_WON;
-      }
     }
     state.phase = phaseOf(state.dayTime);
+
+    // Dawn sends the wolves back into the water — before the rescue check,
+    // so the won screen shows a quiet dawn, not a night full of wolves.
+    if (state.phase === 'dawn' && prevPhase === 'night') {
+      for (const wolf of state.wolves) wolf.active = false;
+      state.wolvesToSpawn = 0;
+    }
+    if (state.day > NIGHTS_TO_WIN) {
+      state.won = true;
+      return events | EVENT_WON;
+    }
 
     if (state.phase === 'night' && prevPhase !== 'night') {
       events |= EVENT_NIGHT;
@@ -174,10 +181,6 @@ export function createWorld(random) {
         state.wolvesToSpawn = wolvesForNight(state.day);
         state.spawnTimer = 0;
       }
-    }
-    if (state.phase === 'dawn' && prevPhase === 'night') {
-      for (const wolf of state.wolves) wolf.active = false;
-      state.wolvesToSpawn = 0;
     }
 
     if (harmless) return events;

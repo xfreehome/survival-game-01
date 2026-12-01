@@ -269,11 +269,11 @@ export function createRenderer(canvas) {
     context.rotate(w.angle);
     context.fillStyle = w.hitFlash > 0 ? '#e8e8f0' : PALETTE.wolf;
     context.beginPath();
-    context.ellipse(0, 0, 16, 9, 0, 0, Math.PI * 2);
+    context.ellipse(0, 0, 18, 10, 0, 0, Math.PI * 2);
     context.fill();
     // Head, ears, tail.
     context.beginPath();
-    context.arc(14, 0, 8, 0, Math.PI * 2);
+    context.arc(15, 0, 9, 0, Math.PI * 2);
     context.fill();
     context.fillStyle = w.hitFlash > 0 ? '#e8e8f0' : PALETTE.wolfDark;
     context.beginPath();
@@ -297,12 +297,12 @@ export function createRenderer(canvas) {
     context.restore();
     // Eyes glow after dark.
     const eye = night ? PALETTE.wolfEye : '#20202a';
-    const ex = w.x + Math.cos(w.angle) * 16;
-    const ey = w.y + Math.sin(w.angle) * 16;
+    const ex = w.x + Math.cos(w.angle) * 17;
+    const ey = w.y + Math.sin(w.angle) * 17;
     const px = -Math.sin(w.angle);
     const py = Math.cos(w.angle);
-    circle(ex + px * 3.5, ey + py * 3.5, 1.8, eye);
-    circle(ex - px * 3.5, ey - py * 3.5, 1.8, eye);
+    circle(ex + px * 3.5, ey + py * 3.5, night ? 2.4 : 1.8, eye);
+    circle(ex - px * 3.5, ey - py * 3.5, night ? 2.4 : 1.8, eye);
   }
 
   function drawPlayer(state) {
@@ -348,7 +348,7 @@ export function createRenderer(canvas) {
   function drawCelestial(state) {
     const night = state.phase === 'night';
     const x = 90 + state.dayTime * 1100;
-    const y = 36 - Math.sin(state.dayTime * Math.PI) * 12;
+    const y = 62 - Math.sin(state.dayTime * Math.PI) * 10;
     if (night) {
       circle(x, y, 15, PALETTE.moon);
       circle(x - 5, y - 3, 3, '#d8cdb2');

@@ -6,6 +6,14 @@
 // its ES modules, no library, no network request) that a desktop browser loads
 // offline.
 //
+// Screenshots (screenshots/, first by name is the cover; each 1280x480, each
+// staged with ?shot=<scene>&seed=1 so the same seed always gives the same frame):
+//   1-cover.png    — day: the castaway gathering driftwood by the shore, full HUD
+//   2-title.png    — the title screen over the island
+//   3-night.png    — night: campfire lit, shelter built, a tide-wolf at the
+//                      firelight edge under the moon, threat indicator on
+//   4-survived.png — "Rescued at dawn!" after five nights, dawn of day 6
+//
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts

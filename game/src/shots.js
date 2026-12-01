@@ -212,7 +212,7 @@ export function stageShot(name, world) {
     runFor(world, NIGHT_LIMIT_SECONDS, (state) => {
       if (state.phase !== 'night') return false;
       const near = nearestWolf(state);
-      return near !== null && near.dist < 260 && state.buildings.some((b) => b.kind === 'campfire');
+      return near !== null && near.dist < 200 && state.buildings.some((b) => b.kind === 'campfire');
     });
     return { screen: SCREEN_PLAY, best: world.state.score };
   }
